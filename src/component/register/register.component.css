@@ -1,0 +1,15 @@
+/* يمنع الاسكرول في الصفحة كلها */
+html, body {
+  overflow: hidden;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* لو عايز تخلي الكارد في النص بالظبط */
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

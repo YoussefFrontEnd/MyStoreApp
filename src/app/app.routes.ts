@@ -1,24 +1,21 @@
-
 import { Routes } from '@angular/router';
-import { AboutComponent } from '../about/about.component';
-import { PortfolioComponent } from '../portfolio/portfolio.component';
-import { ContactComponent } from '../contact/contact.component';
-import { NotfoundComponent } from '../notfound/notfound.component';
-import { HomeComponent } from '../home/home.component';
-
-
-
-
+import { AllComponent } from '../component/all/all.component';
+import { NotfoundComponent } from '../component/notfound/notfound.component';
+import { DetailsComponent } from '../component/details/details.component';
+import { CategroyComponent } from '../component/categroy/categroy.component';
+import { LoginComponent } from '../component/login/login.component';
+import { RegisterComponent } from '../component/register/register.component';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
 
-  {path:'' , redirectTo:'home' , pathMatch:"full"},
-  {path:'home', component:HomeComponent , title:'home'},
-  {path:'about' , component:AboutComponent , title:'about'},
-  {path:'portfolio' , component:PortfolioComponent , title:'portfolio'},
-  {path:'contact' , component:ContactComponent , title:'contact'},
-  {path:'**' , component:NotfoundComponent , title:'error 404'}
+  { path: 'login', component: LoginComponent, title: 'Login' },
+  { path: 'register', component: RegisterComponent, title: 'Register' },
 
+  { path: 'all', component: AllComponent, title: 'all', canActivate: [authGuard] },
+  { path: 'details/:id', component: DetailsComponent, title: 'details', canActivate: [authGuard] },
+  { path: 'categroy', component: CategroyComponent, title: 'categroy', canActivate: [authGuard] },
 
-
+  { path: '**', component: NotfoundComponent, title: 'error404' }
 ];

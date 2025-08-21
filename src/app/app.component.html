@@ -1,6 +1,10 @@
-<app-navbar></app-navbar>
-  <router-outlet></router-outlet>
-<app-footer></app-footer>
+<!-- النافبار يظهر فقط لو المستخدم مسجل دخول -->
+<app-navbar *ngIf="showNavbar"></app-navbar>
+
+<!-- هنا باقي الروتر -->
+<router-outlet></router-outlet>
+
+
 
 
 
